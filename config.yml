@@ -1,0 +1,13 @@
+tunnel: 509872e6-2eb2-4b4c-add8-66deca586396
+credentials-file: /data/data/com.termux/files/home/.cloudflared/509872e6-2eb2-4b4c-add8-66deca586396.json
+
+protocol: http2
+
+ingress:
+  - hostname: tzalmamun.online
+    service: http://localhost:8080
+
+  - hostname: www.tzalmamun.online
+    service: http://localhost:8080
+
+  - service: http_status:404

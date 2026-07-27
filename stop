@@ -1,0 +1,8 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+echo "Stopping Skyhostr Server..."
+
+pkill php
+pkill cloudflared
+
+echo "Skyhostr Server OFF"

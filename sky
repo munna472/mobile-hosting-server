@@ -1,0 +1,29 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+echo "Stopping old services..."
+
+pkill php
+pkill cloudflared
+
+sleep 2
+
+echo "Starting PHP Server..."
+
+cd ~/public_html
+
+php -S 0.0.0.0:8080 > ~/php.log 2>&1 &
+
+sleep 3
+
+echo "Starting Cloudflare Tunnel..."
+
+while true
+do
+cloudflared tunnel run skyhostr
+
+echo "Tunnel disconnected..."
+echo "Restarting..."
+
+sleep 5
+
+done
